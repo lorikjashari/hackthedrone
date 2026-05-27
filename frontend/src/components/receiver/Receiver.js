@@ -175,13 +175,26 @@ const Receiver = () => {
   const generateQRCode = async () => {
     try {
       const frontendBase = await buildHTTPURL(3001);
-      const response = await fetch(`/generate-qr/${room}`, {
+      const url = `${frontendBase}/generate-qr/${room}`;
+      const response = await fetch(url, {
         headers: {
           "ngrok-skip-browser-warning": "true",
           "x-frontend-origin": frontendBase,
         },
       });
-      const data = await response.json();
+
+      const bodyText = await response.text();
+
+      if (!response.ok) {
+        throw new Error(`QR endpoint returned ${response.status}: ${bodyText || '<no body>'}`);
+      }
+
+      let data;
+      try {
+        data = JSON.parse(bodyText);
+      } catch (err) {
+        throw new Error(`QR endpoint returned invalid JSON: ${bodyText || '<no body>'}`);
+      }
 
       setQrCodeImage(data.qr_code);
       setConnectionStep("waiting"); // Update connection step for popup

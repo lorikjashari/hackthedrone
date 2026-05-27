@@ -263,6 +263,12 @@ function getRoom(name) {
 function safeJsonParse(s) { try { return JSON.parse(s); } catch { return null; } }
 
 wss.on('connection', (ws) => {
+  // Guard against client-side protocol errors that can crash the server
+  ws.on('error', (err) => {
+    console.error('WebSocket client error:', err && err.message ? err.message : err);
+    try { ws.terminate(); } catch (e) {}
+  });
+
   ws.isAlive = true;
   ws.on('pong', () => (ws.isAlive = true));
 

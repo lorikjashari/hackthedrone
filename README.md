@@ -2,23 +2,13 @@
 
 ## Run
 
-Open two terminals.
-
-### Backend
+One command starts both the backend and frontend:
 
 ```powershell
-cd backend
-npm install
-npm start
+powershell -ExecutionPolicy Bypass -File .\dev-start.ps1
 ```
 
-### Frontend
-
-```powershell
-cd frontend
-npm install
-npm run start:https
-```
+If you prefer, you can also double-click `start-all.bat` on Windows.
 
 Open this in your browser:
 

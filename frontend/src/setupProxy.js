@@ -12,5 +12,6 @@ module.exports = function (app) {
   app.use('/logs', backendProxy);
   app.use('/get-ip', backendProxy);
   app.use('/signaling', backendProxy);
-  app.use('/ws', backendProxy);
+  // Do NOT proxy '/ws' - keep CRA HMR socket on the dev server.
+  // Stale clients connecting to '/ws' should be updated to use '/signaling'.
 };
