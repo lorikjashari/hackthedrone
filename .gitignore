@@ -1,0 +1,26 @@
+# Personal notes and temporary files
+notes*
+
+# IDE and editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+ngrok.yml
+
+deploy-commands.md
+deploy.sh
+ecosystem.config.js
+health-check.sh
+nginx*.conf
+quick-deploy.sh
+fix-assets.sh
