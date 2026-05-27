@@ -560,7 +560,7 @@ const Controller = () => {
   };
 
   return (
-    <div className="controller">
+    <div className={`controller ${isConnected ? 'running' : 'themed'}`}>
       {/* Main Controller Interface - show when connected OR when user was previously connected */}
       {(isConnected || hasEverConnected) && (
         <div className="controller-main">

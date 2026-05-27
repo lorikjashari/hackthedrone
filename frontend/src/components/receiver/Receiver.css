@@ -741,14 +741,16 @@
 }
 
 .popup {
-  background: linear-gradient(145deg, #1a1a2e, #16213e);
-  border: 2px solid #007acc;
-  border-radius: 16px;
+  /* Glass card treatment aligned with UI skill */
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(245,247,255,0.9));
+  border: 1px solid rgba(29,78,216,0.12);
+  border-radius: 20px;
   padding: 0;
-  min-width: 400px;
-  max-width: 500px;
-  box-shadow: 0 20px 60px rgba(0, 122, 204, 0.3);
-  animation: popupSlideIn 0.3s ease-out;
+  min-width: 420px;
+  max-width: 560px;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
+  animation: popupSlideIn 0.28s cubic-bezier(.2,.9,.3,1);
+  backdrop-filter: blur(14px);
 }
 
 @keyframes popupSlideIn {
@@ -763,17 +765,33 @@
 }
 
 .popup-header {
-  background: linear-gradient(90deg, #007acc, #0066cc);
-  color: white;
-  padding: 20px;
-  border-radius: 14px 14px 0 0;
+  position: relative;
+  padding: 18px 22px;
   text-align: center;
+  border-radius: 20px 20px 0 0;
+  background: transparent;
+}
+
+.popup-header::before {
+  /* Accent stripe */
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 56px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(90deg, #14b8a6, #1d4ed8);
+  z-index: 0;
 }
 
 .popup-header h2 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  position: relative;
+  z-index: 1;
 }
 
 .popup-content {

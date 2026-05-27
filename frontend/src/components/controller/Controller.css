@@ -507,6 +507,39 @@ html {
   overflow: hidden;
 }
 
+/* Themed glass-card overrides (only apply when controller is NOT running) */
+.controller.themed .connection-overlay {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+.controller.themed .connection-popup {
+  background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(247,250,255,0.92));
+  border: 1px solid rgba(29,78,216,0.12);
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.08);
+  max-width: 540px;
+  padding: 28px;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+}
+
+.controller.themed .connection-popup::before {
+  height: 56px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(90deg, #14b8a6, #1d4ed8);
+}
+
+.controller.themed .connection-popup h2 {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.controller.themed .primary-button {
+  background: linear-gradient(90deg, #1d4ed8, #0ea5e9);
+  color: white;
+  box-shadow: 0 8px 28px rgba(13, 42, 148, 0.12);
+}
+
 .connection-popup::before {
   content: "";
   position: absolute;
