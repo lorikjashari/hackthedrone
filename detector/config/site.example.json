@@ -1,0 +1,30 @@
+{
+  "facility": {
+    "name": "Example substation",
+    "lat": 50.8466,
+    "lon": 4.3528,
+    "alt": 60.0,
+    "inner_radius_m": 300,
+    "outer_radius_m": 1000
+  },
+  "cameras": [
+    {
+      "id": "cam-west",
+      "source": "videos/west.mp4",
+      "lat": 50.84660, "lon": 4.35067, "alt": 72.0,
+      "heading_deg": 16, "pitch_deg": 5, "hfov_deg": 30
+    },
+    {
+      "id": "cam-east",
+      "source": "rtsp://user:pass@192.168.1.20:554/stream1",
+      "lat": 50.84660, "lon": 4.35493, "alt": 72.0,
+      "heading_deg": -16, "pitch_deg": 5, "hfov_deg": 30
+    },
+    {
+      "id": "phone-1",
+      "source": "push",
+      "lat": 50.84552, "lon": 4.3528, "alt": 78.0,
+      "heading_deg": 0, "pitch_deg": 5, "hfov_deg": 65
+    }
+  ]
+}

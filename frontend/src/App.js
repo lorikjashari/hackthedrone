@@ -5,6 +5,7 @@ import './App.css';
 import Controller from './components/controller/Controller';
 import Receiver from './components/receiver/Receiver';
 import HeroDrone from './components/home/HeroDrone';
+import Command from './components/command/Command';
 import { Icons } from './utils/Icons';
 
 const heroMetrics = [
@@ -98,6 +99,9 @@ function Home() {
             <Link to="/receiver" className="secondary-action" role="button" aria-label="Open Receiver">
               Open Receiver
             </Link>
+            <Link to="/command" className="secondary-action" role="button" aria-label="Open Command">
+              Open Command
+            </Link>
           </div>
 
           <div className="hero-metrics">
@@ -174,6 +178,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/receiver" element={<Receiver />} />
           <Route path="/controller" element={<Controller />} />
+          <Route path="/command" element={<Command />} />
         </Routes>
       </div>
     </Router>

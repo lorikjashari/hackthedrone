@@ -11,6 +11,16 @@ module.exports = function (app) {
     secure: false,
   });
 
+  // AEGIS detection service (python -m aegis.server): REST, live WebSocket and MJPEG feeds
+  app.use(
+    '/aegis',
+    createProxyMiddleware({
+      target: 'http://localhost:8000',
+      changeOrigin: true,
+      ws: true,
+      pathRewrite: { '^/aegis': '' },
+    }),
+  );
   app.use('/generate-qr', backendProxy);
   app.use('/logs', backendProxy);
   app.use('/get-ip', backendProxy);

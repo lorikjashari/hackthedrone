@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aegis-sim",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd detector && .venv/bin/python -m aegis.server --sim --port 8000"],
+      "port": 8000
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd frontend && BROWSER=none PORT=3002 npx react-scripts start"],
+      "port": 3002
+    }
+  ]
+}
