@@ -3,7 +3,10 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 module.exports = function (app) {
   const backendProxy = createProxyMiddleware({
     target: 'http://localhost:3000',
-    changeOrigin: true,
+    // Keep the browser's Host so the backend generates URLs (QR codes, logs viewer)
+    // that point back to the frontend entrypoint instead of the internal backend port.
+    changeOrigin: false,
+    xfwd: true,
     ws: true,
     secure: false,
   });

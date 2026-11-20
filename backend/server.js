@@ -2,11 +2,12 @@
 require('dotenv').config();
 const express = require('express');
 const http = require('http');
+const path = require('path');
 const WebSocket = require('ws');
 const QRCode = require('qrcode');
 
 const app = express();
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Environment variables
 const PORT = process.env.PORT || 3000;
@@ -63,6 +64,9 @@ const wss = new WebSocket.Server({ server });
 
 // Add logs endpoint
 app.get('/logs', (req, res) => {
+  const forwardedProto = (req.get('x-forwarded-proto') || '').split(',')[0].trim();
+  const host = (req.get('x-forwarded-host') || req.get('host') || `localhost:${PORT}`).split(',')[0].trim();
+  const wsUrl = `${forwardedProto === 'https' ? 'wss' : 'ws'}://${host}`;
   res.setHeader('Content-Type', 'text/html');
   res.send(`
 <!DOCTYPE html>
@@ -108,7 +112,7 @@ app.get('/logs', (req, res) => {
         let autoScroll = true;
         
         // WebSocket connection for real-time logs
-        const ws = new WebSocket('ws://localhost:${process.env.PORT || 3000}');
+        const ws = new WebSocket(${JSON.stringify(wsUrl)});
         
         ws.onopen = () => {
             wsStatus.textContent = 'Connected';
