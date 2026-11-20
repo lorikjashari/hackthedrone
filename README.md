@@ -1,5 +1,42 @@
 # Hack The Drone
 
+## AEGIS: drone detection & situational awareness
+
+Camera-based system that detects and tracks multiple airborne objects, tells drones from
+birds, estimates their position and distance from the facility, and shows them on a live map
+with recorded flight paths. Full details and measured results: [detector/README.md](detector/README.md).
+
+**Requirements:** Python 3.11+, Node.js 18+.
+
+**1. Start the detection service** (terminal 1). It runs on port 8000 with three simulated cameras:
+
+```bash
+cd detector
+python3 -m venv .venv
+.venv/bin/pip install -e .
+.venv/bin/python -m aegis.server --sim
+```
+
+(With [uv](https://docs.astral.sh/uv/): `uv venv && uv pip install -e .` instead of the two middle lines.)
+
+**2. Start the dashboard** (terminal 2):
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+**3. Open the dashboard** at <http://localhost:3001/command>.
+
+To use real cameras, video files or RTSP streams instead of the simulator, copy
+`detector/config/site.example.json` to `detector/config/site.json`, fill in each camera's
+position, heading and lens FOV, and run `.venv/bin/python -m aegis.server --config config/site.json`.
+
+---
+
+## Original project: phone-controlled drone simulator
+
 A LAN-first drone control demo. The **PC renders the 3D scene** (Receiver mode) and a
 **phone becomes the flight controller** (Controller mode). Pairing uses a QR code;
 signaling and control relay run through a small Node/Express + WebSocket server, and

@@ -12,14 +12,25 @@ cameras ─▶ per-camera pipeline ───────────────
 
 ## Run it
 
+Requires Python 3.11+ and Node.js 18+.
+
 ```bash
 cd detector
-uv venv && uv pip install -e '.[dev]'
-.venv/bin/python -m aegis.server --sim          # 3 simulated cameras, 6 drones, 6 birds
+python3 -m venv .venv
+.venv/bin/pip install -e '.[dev]'               # or: uv venv && uv pip install -e '.[dev]'
+.venv/bin/python -m aegis.server --sim          # port 8000: 3 simulated cameras, 6 drones, 6 birds
 ```
 
-Then open the dashboard: start the frontend (`cd frontend && npm start`) and go to `/command`.
-The frontend reaches the service through the `/aegis` dev proxy (see `frontend/src/setupProxy.js`).
+In a second terminal, start the dashboard:
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Open <http://localhost:3001/command>. The frontend reaches the service through the `/aegis`
+dev proxy (see `frontend/src/setupProxy.js`), so the service must run on port 8000.
 
 Real cameras, video files or RTSP streams: copy `config/site.example.json`, set each camera's
 position, compass heading, tilt and lens field of view, then run:
